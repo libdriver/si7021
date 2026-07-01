@@ -888,7 +888,6 @@ uint8_t si7021_read(si7021_handle_t *handle, uint16_t *temperature_raw, float *t
         if (a_si7021_crc(&buf[0], 2) != buf[2])                                                /* check crc */
         {
             handle->debug_print("si7021: crc check error.\n");                                 /* crc check error */
-            (void)handle->iic_deinit();                                                        /* iic deinit */
             
             return 4;                                                                          /* return error */
         }
@@ -935,7 +934,6 @@ uint8_t si7021_read(si7021_handle_t *handle, uint16_t *temperature_raw, float *t
         if (a_si7021_crc(&buf[0], 2) != buf[2])                                                /* check crc */
         {
             handle->debug_print("si7021: crc check error.\n");                                 /* crc check error */
-            (void)handle->iic_deinit();                                                        /* iic deinit */
             
             return 4;                                                                          /* return error */
         }
@@ -1020,7 +1018,7 @@ uint8_t si7021_read_temperature(si7021_handle_t *handle, uint16_t *temperature_r
                                            buf, 3, ms);                                        /* read data */
         if (res != 0)                                                                          /* check the result */
         {
-            handle->debug_print("si7021: read humidity failed.\n");                            /* read humidity failed */
+            handle->debug_print("si7021: read temperature failed.\n");                         /* read temperature failed */
             
             return 1;                                                                          /* return error */
         }
@@ -1028,7 +1026,6 @@ uint8_t si7021_read_temperature(si7021_handle_t *handle, uint16_t *temperature_r
         if (a_si7021_crc(&buf[0], 2) != buf[2])                                                /* check crc */
         {
             handle->debug_print("si7021: crc check error.\n");                                 /* crc check error */
-            (void)handle->iic_deinit();                                                        /* iic deinit */
             
             return 4;                                                                          /* return error */
         }
@@ -1069,7 +1066,7 @@ uint8_t si7021_read_temperature(si7021_handle_t *handle, uint16_t *temperature_r
                                            buf, 3, ms);                                        /* read data */
         if (res != 0)                                                                          /* check the result */
         {
-            handle->debug_print("si7021: read humidity failed.\n");                            /* read humidity failed */
+            handle->debug_print("si7021: read temperature failed.\n");                         /* read temperature failed */
             
             return 1;                                                                          /* return error */
         }
@@ -1077,7 +1074,6 @@ uint8_t si7021_read_temperature(si7021_handle_t *handle, uint16_t *temperature_r
         if (a_si7021_crc(&buf[0], 2) != buf[2])                                                /* check crc */
         {
             handle->debug_print("si7021: crc check error.\n");                                 /* crc check error */
-            (void)handle->iic_deinit();                                                        /* iic deinit */
             
             return 4;                                                                          /* return error */
         }
@@ -1253,7 +1249,7 @@ uint8_t si7021_info(si7021_info_t *info)
         return 2;                                                   /* return error */
     }
     
-    memset(info, 0, sizeof(si7021_info_t));                        /* initialize si7021 info structure */
+    memset(info, 0, sizeof(si7021_info_t));                         /* initialize si7021 info structure */
     strncpy(info->chip_name, CHIP_NAME, 32);                        /* copy chip name */
     strncpy(info->manufacturer_name, MANUFACTURER_NAME, 32);        /* copy manufacturer name */
     strncpy(info->interface, "IIC", 8);                             /* copy interface name */
